@@ -291,6 +291,38 @@
   letter-spacing: 0.18em;
 }
 
+/* Log in (solo For Business): mismo tamaño que el Reserve para que se lean
+   como par, pero en outline plateado para que la acción principal siga
+   siendo reservar. */
+.right .login {
+  padding: 10px 18px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+}
+
+.loginIcon {
+  display: none;
+}
+
+@media (max-width: 1366px) {
+  .right .login {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .loginIcon {
+    display: block;
+  }
+  .loginText {
+    display: none;
+  }
+}
+
+.overlayLogin {
+  margin-bottom: 12px;
+}
+
 .cta > * {
   pointer-events: none;
 }
@@ -544,7 +576,10 @@
   padding-block: 18px;
 }
 
-@media (max-width: 1024px) {
+/* Burger desde 1100, no 1024: entre 1025 y ~1090 los links en ES/PT ya
+   empujaban el Reserve fuera de pantalla, y el Log in de For Business lo
+   empeoraba. */
+@media (max-width: 1100px) {
   .links,
   .lang {
     display: none;
@@ -557,7 +592,7 @@
   }
 }
 
-@media (max-width: 1024px) and (min-width: 721px) {
+@media (max-width: 1100px) and (min-width: 721px) {
   .logo,
   .right {
     padding-block: 16px;
@@ -578,6 +613,11 @@
   }
   .logoImg {
     height: 24px;
+  }
+  /* En mobile el Log in vive en el menú: en la barra no entra junto al
+     logo, el Reserve y el burger sin achicar el CTA principal. */
+  .right .login {
+    display: none;
   }
   .right .cta {
     /* 14px of vertical padding, not 10: at 10px the button measured 36px tall

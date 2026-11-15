@@ -741,6 +741,11 @@
       "title": "Planeje a experiência em terra dos seus clientes.",
       "lead": "Compartilhe o itinerário ou as necessidades do cliente. Nossa equipe confirma disponibilidade, tarifas e comissões, e mantém você atualizado durante a viagem.",
       "placeholder": "Agência, datas de viagem do cliente, cidades e requisitos VIP ou especiais."
+    },
+    "booking": {
+      "eyebrow": "Reserva direta",
+      "title": "Precisa de um traslado pontual? Reserve aqui.",
+      "lead": "Informe embarque, destino e data para ver o preço fechado e confirmar a viagem em poucos passos. Para roteiros completos ou viagens com várias cidades, use o formulário acima."
     }
   }
 }

@@ -15,6 +15,7 @@ import { BusIcon, CarIcon, RouteIcon } from "@/components/icons/SegmentIcons";
 import { items, landingMetadata, strings } from "@/components/landing/landingPage";
 import { PhoneIcon } from "@/components/icons/ContactIcons";
 import LandingForm from "@/components/landing/LandingForm";
+import ReservationWidget from "@/components/ReservationWidget";
 import { landingNodes } from "@/lib/seo/pages";
 
 // Landing de SEO (oct-2026, relier_travel_advisors_seo_final.html). URL nueva
@@ -78,6 +79,13 @@ export default async function TravelAdvisorsPage({ params }: PageProps) {
           directLabel={c("formDirect")}
           directEmail="sales@relier.com"
         />
+        {/* Cotizador de Limo debajo del form (Mica, post evento Brasil
+            nov-2026): los advisors pidieron ambos — el form para pedidos con
+            itinerario, el iframe para reservar un traslado puntual ya. */}
+        <Band id="booking">
+          <Head eyebrow={t("booking.eyebrow")} title={t("booking.title")} lead={t("booking.lead")} />
+          <ReservationWidget configId="13" />
+        </Band>
         <Highlights items={strings(t.raw("highlights.items"))} icons={[ShieldTickIcon, GlobeIcon, RouteIcon, PhoneIcon]} />
 
         <Band id="why">

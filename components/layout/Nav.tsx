@@ -10,6 +10,7 @@ import { useNavScroll } from "@/lib/hooks/useNavScroll";
 import Button from "@/components/ui/Button";
 import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
 import { cn } from "@/lib/utils/cn";
+import { CUSTOMER_PORTAL_LOGIN_URL } from "@/lib/booking/portal";
 import styles from "./Nav.module.css";
 
 // TODO: client to deliver SVG logo
@@ -53,6 +54,19 @@ const LINKS: NavLink[] = [
   { href: "/about", labelKey: "nav.links.about" },
   { href: "/contact", labelKey: "nav.links.contact" },
 ];
+
+// "Log in" al portal de clientes de Limo solo en las páginas de For Business
+// (Mica, post evento Brasil nov-2026): quien llega ahí ya debería tener cuenta.
+// Affiliates queda afuera: son operadores socios, no clientes del portal.
+const LOGIN_PATHS = [
+  "/for-business",
+  "/travel-advisors",
+  "/corporate-transportation",
+  "/event-transportation",
+];
+
+const showsLogin = (pathname: string) =>
+  LOGIN_PATHS.some((p) => pathname === p || pathname.startsWith(p + "/"));
 
 function stripHash(href: string) {
   const i = href.indexOf("#");
@@ -102,6 +116,7 @@ export default function Nav() {
   const t = useTranslations();
   const isScrolled = useNavScroll(24);
   const pathname = usePathname() ?? "/";
+  const withLogin = showsLogin(pathname);
   const [isOpen, setIsOpen] = useState(false);
   const overlayRef = useRef<HTMLDivElement>(null);
   const itemsRef = useRef<HTMLDivElement>(null);
@@ -387,8 +402,34 @@ export default function Nav() {
           </ul>
           <div className={styles.right}>
             <LanguageSwitcher className={styles.lang} />
+            {withLogin && (
+              <Button
+                href={CUSTOMER_PORTAL_LOGIN_URL}
+                variant="quiet"
+                className={styles.login}
+                id="relier-nav-login"
+                aria-label={t("common.logIn")}
+              >
+                {/* Entre 1101 y 1366 no entra el texto junto al Reserve (ES/PT
+                    desbordaban): queda el ícono, con el nombre en aria-label. */}
+                <svg
+                  className={styles.loginIcon}
+                  width="14"
+                  height="14"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.3"
+                  aria-hidden="true"
+                >
+                  <circle cx="8" cy="5.2" r="2.9" />
+                  <path d="M2.4 14.4c.7-2.9 3-4.5 5.6-4.5s4.9 1.6 5.6 4.5" strokeLinecap="round" />
+                </svg>
+                <span className={styles.loginText}>{t("common.logIn")}</span>
+              </Button>
+            )}
             <Button href="/online-reservation/" variant="primary" className={styles.cta} id="relier-nav-reserve">
-              {/* "Reserve now" del Figma; entre 1025 y 1280 no entra (sobre todo
+              {/* "Reserve now" del Figma; entre 1101 y 1280 no entra (sobre todo
                   en ES/PT) y queda "Reserve". */}
               <span className={styles.ctaLong}>{t("common.reserve")}</span>
               <span className={styles.ctaShort}>{t("common.reserveShort")}</span>
@@ -494,6 +535,16 @@ export default function Nav() {
                 className={styles.overlayLang}
                 onNavigate={() => setIsOpen(false)}
               />
+              {withLogin && (
+                <Button
+                  href={CUSTOMER_PORTAL_LOGIN_URL}
+                  variant="quiet"
+                  className={cn(styles.overlayCta, styles.overlayLogin)}
+                  id="relier-mobile-login"
+                >
+                  {t("common.logIn")}
+                </Button>
+              )}
               <Button
                 href="/online-reservation/"
                 variant="primary"

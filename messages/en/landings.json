@@ -741,6 +741,11 @@
       "title": "Plan your clients’ ground experience.",
       "lead": "Share the itinerary or the client’s needs. Our team confirms availability, rates and commissions, and keeps you updated through the trip.",
       "placeholder": "Agency, client travel dates, cities and any VIP or special requirements."
+    },
+    "booking": {
+      "eyebrow": "Book directly",
+      "title": "Need a single transfer? Book it here.",
+      "lead": "Enter pickup, destination and date to see the fixed price and confirm the ride in a few steps. For full itineraries or multi-city trips, use the form above."
     }
   }
 }
