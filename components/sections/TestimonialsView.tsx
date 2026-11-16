@@ -17,23 +17,28 @@ import {
 import { cn } from "@/lib/utils/cn";
 import styles from "./Testimonials.module.css";
 
-interface TestimonialsProps {
+export interface TestimonialsProps {
   testimonials?: Testimonial[];
   showHeader?: boolean;
-  showRatingPill?: boolean; // top "G 5.0 · 412 Google reviews" pill
+  showRatingPill?: boolean; // top "G 5.0 · N Google reviews" pill (en vivo)
   reviewPillMode?: "inline" | "sticky" | "none"; // bottom "Leave a review" pill placement
   /** Cifras de Relier en una fila bajo el rating (Airports, oct-2026). */
   stats?: { value: string; label: string }[];
   className?: string;
+  /** Rating y cantidad en vivo de Google (los pasa el wrapper de servidor). */
+  rating?: number;
+  count?: number;
 }
 
-export default function Testimonials({
+export default function TestimonialsView({
   testimonials = HOME_TESTIMONIALS,
   showHeader = true,
   showRatingPill = true,
   reviewPillMode = "inline",
   stats,
   className,
+  rating = GOOGLE_RATING,
+  count = GOOGLE_REVIEW_COUNT,
 }: TestimonialsProps = {}) {
   const t = useTranslations("home");
   const gridRef = useRef<HTMLDivElement>(null);
@@ -160,24 +165,27 @@ export default function Testimonials({
               rel="noopener noreferrer"
               className={styles.ratingPill}
               aria-label={t("testimonials.ratingAria", {
-                rating: GOOGLE_RATING,
-                count: GOOGLE_REVIEW_COUNT,
+                rating,
+                count,
               })}
             >
               <GoogleIcon size={16} />
-              <span className={styles.ratingValue}>{GOOGLE_RATING.toFixed(1)}</span>
+              <span className={styles.ratingValue}>{rating.toFixed(1)}</span>
               <span className={styles.ratingStars} aria-hidden="true">
                 ★★★★★
               </span>
               <span className={styles.ratingDot} aria-hidden="true">·</span>
               <span className={styles.ratingCount}>
-                {t("testimonials.ratingCount", { count: GOOGLE_REVIEW_COUNT })}
+                {t("testimonials.ratingCount", { count })}
               </span>
             </a>
           </div>
         )}
 
-        <div ref={gridRef} className={styles.grid}>
+        <div
+          ref={gridRef}
+          className={cn(styles.grid, testimonials.length <= 3 && styles.gridSingleRow)}
+        >
           {testimonials.map((item) => (
             <Reveal key={item.name} as="article" className={styles.card}>
               <span className={styles.cardGoogle} aria-hidden="true">
@@ -190,10 +198,29 @@ export default function Testimonials({
                 ★★★★★
               </div>
               {/* Reviews are verbatim customer quotes — never translated. */}
-              <blockquote>“{item.quote}”</blockquote>
+              <ReviewQuote
+                quote={item.quote}
+                url={item.url}
+                readMore={t("testimonials.readMore")}
+              />
               <div className={styles.author}>
                 <div className={styles.avatar} aria-hidden="true">
-                  {item.initial}
+                  {item.photo ? (
+                    // <img> y no next/image: googleusercontent ya sirve la foto
+                    // a 128px y sin referrer evita el 403 que a veces devuelve.
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={item.photo}
+                      alt=""
+                      width={36}
+                      height={36}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className={styles.avatarImg}
+                    />
+                  ) : (
+                    item.initial
+                  )}
                 </div>
                 <div>
                   <p className={styles.name}>{item.name}</p>
@@ -236,5 +263,47 @@ export default function Testimonials({
         )}
       </div>
     </section>
+  );
+}
+
+/** Cita recortada a N líneas; "Read more" solo si de verdad se corta. */
+function ReviewQuote({
+  quote,
+  url,
+  readMore,
+}: {
+  quote: string;
+  url?: string;
+  readMore: string;
+}) {
+  const ref = useRef<HTMLQuoteElement>(null);
+  const [clamped, setClamped] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const check = () => setClamped(el.scrollHeight > el.clientHeight + 1);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [quote]);
+
+  return (
+    <div className={styles.quoteWrap}>
+      <blockquote ref={ref} className={styles.quote}>
+        “{quote}”
+      </blockquote>
+      {clamped && url ? (
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.readMore}
+        >
+          {readMore} ↗
+        </a>
+      ) : null}
+    </div>
   );
 }

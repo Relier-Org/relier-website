@@ -1,17 +1,16 @@
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { cn } from "@/lib/utils/cn";
 import GoogleIcon from "@/components/icons/GoogleIcon";
-import {
-  GOOGLE_RATING,
-  GOOGLE_REVIEW_COUNT,
-} from "@/lib/testimonials/data";
+import { getGoogleReviews } from "@/lib/testimonials/google";
 import styles from "./TestimonialsHero.module.css";
 
-export default function TestimonialsHero() {
-  const t = useTranslations("pages");
-  const tc = useTranslations("common");
-  const rating = GOOGLE_RATING.toFixed(1);
+export default async function TestimonialsHero() {
+  const t = await getTranslations("pages");
+  const tc = await getTranslations("common");
+  const google = await getGoogleReviews();
+  const rating = google.rating.toFixed(1);
+
   return (
     <section className={styles.hero}>
       <div className={styles.bg}>
@@ -35,7 +34,7 @@ export default function TestimonialsHero() {
         </h1>
         <p className={styles.lead}>
           {t("testimonials.hero.lead", {
-            count: GOOGLE_REVIEW_COUNT,
+            count: google.count,
             rating,
           })}
         </p>
@@ -45,7 +44,7 @@ export default function TestimonialsHero() {
           <span className={styles.ratingStars} aria-hidden="true">★★★★★</span>
           <span className={styles.ratingDot} aria-hidden="true">·</span>
           <span className={styles.ratingCount}>
-            {t("testimonials.hero.reviewsCount", { count: GOOGLE_REVIEW_COUNT })}
+            {t("testimonials.hero.reviewsCount", { count: google.count })}
           </span>
         </div>
       </div>

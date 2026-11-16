@@ -10,7 +10,6 @@ import testimonialsStyles from "@/components/sections/Testimonials.module.css";
 import GsapProvider from "@/components/effects/GsapProvider";
 import PageSchema from "@/components/seo/PageSchema";
 import { testimonialsNodes } from "@/lib/seo/pages";
-import { TESTIMONIALS } from "@/lib/testimonials/data";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -40,7 +39,7 @@ export default async function TestimonialsPage({ params }: PageProps) {
         <TestimonialsHero />
         <TestimonialsIntro />
         <Testimonials
-          testimonials={TESTIMONIALS}
+          limit={12}
           showHeader={false}
           showRatingPill={false}
           reviewPillMode="sticky"

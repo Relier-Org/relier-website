@@ -322,8 +322,8 @@ export default async function AirportPage({ params }: PageProps) {
 
         <Testimonials
           testimonials={TESTIMONIALS.filter((r) => AIRPORT_REVIEWS.includes(r.name))}
-          // Cifras de Relier (Nico, oct-2026: sin sección propia). El 5.0 / 412
-          // ya lo muestra el rating de esta misma sección.
+          // Cifras de Relier (Nico, oct-2026: sin sección propia). El rating y la cantidad de
+          // reviews ya los muestra la pill de esta misma sección (en vivo).
           stats={(t.raw("trust") as Stat[]).slice(1)}
           reviewPillMode="none"
         />

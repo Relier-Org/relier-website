@@ -163,8 +163,35 @@
   font-size: 16px;
   line-height: 1.5;
   color: var(--text-on-light);
-  margin-bottom: 32px;
+}
+
+/* Las reviews de Google vienen de cualquier largo: se cortan a 6 líneas y el
+   "Read more" lleva a la review completa en Google. */
+.quoteWrap {
   flex: 1;
+  margin-bottom: 32px;
+}
+
+.quote {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
+  overflow: hidden;
+}
+
+.readMore {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-on-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.readMore:hover {
+  text-decoration-thickness: 2px;
 }
 
 .author {
@@ -186,6 +213,13 @@
   font-weight: 400;
   color: var(--accent-on-light);
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .name {
@@ -272,6 +306,15 @@
   padding: 6px;
   border-radius: 50%;
   background: #fff;
+}
+
+/* Una sola fila (≤3 cards en desktop): sin el fade, que cortaría el pie de
+   todas las cards. En tablet/mobile pasan a varias filas y el fade vuelve. */
+@media (min-width: 1025px) {
+  .gridSingleRow {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }
 
 @media (max-width: 1024px) {

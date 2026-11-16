@@ -3,6 +3,10 @@ export interface Testimonial {
   name: string;
   quote: string;
   source?: string;
+  /** Foto de perfil de Google (authorAttribution.photoUri). */
+  photo?: string;
+  /** Link a la review en Google ("Read more"). */
+  url?: string;
 }
 
 // Verified 5-star Google / Tripadvisor / Birdeye reviews.
@@ -83,7 +87,9 @@ export const TESTIMONIALS: Testimonial[] = [
 // Top 6 (home).
 export const HOME_TESTIMONIALS = TESTIMONIALS.slice(0, 6);
 
+// Abre directo el modal de "escribir review" de la ficha de Relier.
 export const GOOGLE_REVIEW_URL =
-  "https://www.google.com/search?q=Relier+Worldwide+Chauffeured+Services";
+  "https://search.google.com/local/writereview?placeid=ChIJj5443V1ZwokRAakfDqs58rk";
+// Fallback si la Places API no responde (en vivo: lib/testimonials/google.ts).
 export const GOOGLE_RATING = 5.0;
-export const GOOGLE_REVIEW_COUNT = 412;
+export const GOOGLE_REVIEW_COUNT = 445;
