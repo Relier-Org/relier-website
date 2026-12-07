@@ -32,7 +32,7 @@
           "i6": "el idioma del sitio y la página desde la que enviaste el formulario;",
           "i7": "tu aceptación de esta Política de privacidad, registrada con la fecha, la hora y la versión de la política."
         },
-        "p2": "Solo si aceptaste las cookies de marketing, el formulario incluye además cómo empezó tu visita: los parámetros de campaña de la primera página que abriste (parámetros utm y gclid), esa página de entrada y el sitio web que te refirió, limitado a su dominio, sin la página concreta.",
+        "p2": "Solo si aceptaste las cookies de marketing, el formulario incluye además cómo empezó tu visita: los parámetros de campaña de la primera página que abriste (parámetros utm e identificadores de clic de anuncios como gclid o fbclid), esa página de entrada y el sitio web que te refirió, limitado a su dominio, sin la página concreta. Con independencia de las cookies, si respondes la pregunta opcional “¿Cómo nos conociste?”, también se envía tu respuesta.",
         "p3": "Tu mensaje se envía por email al equipo de Relier que atiende tu tipo de consulta, a través de nuestro proveedor de envío de emails, Resend (Estados Unidos). El sitio no guarda una base de datos propia de mensajes.",
         "p4": "Para prevenir abusos, nuestro servidor conserva tu dirección IP en memoria durante 10 minutos para limitar envíos repetidos, y no la guarda después. Los formularios incluyen además un campo oculto que frena el spam automatizado.",
         "h2": "Reservas y cotizaciones",

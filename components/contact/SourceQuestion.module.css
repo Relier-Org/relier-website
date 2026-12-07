@@ -1,0 +1,76 @@
+.fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+/* Mismo tratamiento que el label de Field: es un campo más del form. */
+.legend {
+  padding: 0;
+  margin-bottom: 12px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.optional {
+  letter-spacing: 0.08em;
+  text-transform: none;
+  font-size: 11px;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.option {
+  position: relative;
+  display: inline-flex;
+}
+
+/* Radio nativo invisible pero enfocable: el teclado y el lector lo operan. */
+.input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--text-secondary, var(--text-primary));
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
+}
+
+.option:hover .pill {
+  border-color: var(--border-strong);
+}
+
+.input:checked + .pill {
+  border-color: var(--text-accent);
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px var(--text-accent);
+}
+
+.input:focus-visible + .pill {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 2px;
+}

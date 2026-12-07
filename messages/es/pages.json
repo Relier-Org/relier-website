@@ -77,6 +77,19 @@
         "title": "Gracias.",
         "body": "Tu mensaje va camino a nuestro equipo. Te responderemos dentro de la hora en horario laboral.",
         "again": "Enviar otro mensaje"
+      },
+      "source": {
+        "label": "¿Cómo nos conociste?",
+        "optional": "(opcional)",
+        "options": {
+          "google": "Google",
+          "instagram_facebook": "Instagram / Facebook",
+          "linkedin": "LinkedIn",
+          "referral": "Recomendación",
+          "event": "Un evento",
+          "returning": "Ya viajé con Relier",
+          "other": "Otro"
+        }
       }
     },
     "info": {

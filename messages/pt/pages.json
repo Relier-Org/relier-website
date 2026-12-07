@@ -77,6 +77,19 @@
         "title": "Obrigado.",
         "body": "Sua mensagem está a caminho da nossa equipe. Entraremos em contato dentro de uma hora em horário comercial.",
         "again": "Enviar outra mensagem"
+      },
+      "source": {
+        "label": "Como você nos conheceu?",
+        "optional": "(opcional)",
+        "options": {
+          "google": "Google",
+          "instagram_facebook": "Instagram / Facebook",
+          "linkedin": "LinkedIn",
+          "referral": "Indicação",
+          "event": "Um evento",
+          "returning": "Já viajei com a Relier",
+          "other": "Outro"
+        }
       }
     },
     "info": {

@@ -32,7 +32,7 @@
           "i6": "the language of the site and the page you sent the form from;",
           "i7": "your acceptance of this Privacy Policy, recorded with the date, time and version of the policy."
         },
-        "p2": "Only if you have accepted marketing cookies, the form also includes how your visit began: the campaign parameters of the first page you opened (utm parameters and gclid), that landing page, and the website that referred you, limited to its domain, without the specific page.",
+        "p2": "Only if you have accepted marketing cookies, the form also includes how your visit began: the campaign parameters of the first page you opened (utm parameters and ad click identifiers such as gclid or fbclid), that landing page, and the website that referred you, limited to its domain, without the specific page. Regardless of cookies, if you answer the optional question “How did you hear about us?”, your answer is sent too.",
         "p3": "Your message is sent by email to the Relier team that handles your type of request, through our email delivery provider, Resend (United States). The site does not keep its own database of messages.",
         "p4": "To prevent abuse, our server keeps your IP address in memory for 10 minutes to limit repeated submissions, and does not store it afterwards. The forms also include a hidden field that stops automated spam.",
         "h2": "Bookings and quotes",

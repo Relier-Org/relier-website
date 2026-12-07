@@ -2,6 +2,8 @@
 // validate with exactly the same rules. Errors travel as codes, never as prose,
 // so the UI can render them in the active locale.
 
+import { parseDeclaredSource, type DeclaredSource } from "./source";
+
 export type ContactValues = {
   firstName: string;
   lastName: string;
@@ -39,6 +41,10 @@ export type ContactAttribution = {
   utmTerm?: string;
   utmContent?: string;
   gclid?: string;
+  gbraid?: string;
+  wbraid?: string;
+  fbclid?: string;
+  msclkid?: string;
   landingPage?: string;
   referrer?: string;
   /** Página desde la que se envió el formulario. */
@@ -50,6 +56,11 @@ export type ContactPayload = ContactValues & {
   /** Opcional en los formularios B2B. */
   company?: string;
   attribution?: ContactAttribution;
+  /**
+   * "¿Cómo nos conociste?" (dic-2026): respuesta opcional del visitante. Se
+   * guarda aparte y nunca reemplaza la fuente detectada.
+   */
+  declaredSource?: DeclaredSource;
   /** Active locale, so the concierge team knows which language to reply in. */
   locale?: string;
   /**
@@ -122,6 +133,10 @@ const ATTRIBUTION_KEYS = [
   "utmTerm",
   "utmContent",
   "gclid",
+  "gbraid",
+  "wbraid",
+  "fbclid",
+  "msclkid",
   "landingPage",
   "referrer",
   "page",
@@ -135,13 +150,17 @@ export const ATTRIBUTION_PARAMS: readonly [string, keyof ContactAttribution][] =
   ["utm_term", "utmTerm"],
   ["utm_content", "utmContent"],
   ["gclid", "gclid"],
+  ["gbraid", "gbraid"],
+  ["wbraid", "wbraid"],
+  ["fbclid", "fbclid"],
+  ["msclkid", "msclkid"],
 ];
 
 const ALLOWED_QUERY = new Set(ATTRIBUTION_PARAMS.map(([param]) => param));
 const LOCALES = ["en", "es", "pt"];
 
 /**
- * Path + solo los parámetros utm_* / gclid conocidos. Acepta un path relativo
+ * Path + solo los parámetros utm_* / click IDs conocidos. Acepta un path relativo
  * ("/es/events?utm_source=x&email=...") o una URL absoluta; devuelve "" si no
  * se puede leer.
  */
@@ -210,6 +229,7 @@ export function normalizeContact(
       : undefined,
     company: line("company").slice(0, 120) || undefined,
     attribution: Object.keys(attr).length ? attr : undefined,
+    declaredSource: parseDeclaredSource(raw.declaredSource),
     firstName: line("firstName"),
     lastName: line("lastName"),
     email: line("email"),

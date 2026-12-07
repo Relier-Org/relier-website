@@ -14,7 +14,7 @@ import {
 // Es almacenamiento con fin de marketing: solo se guarda y se envía con
 // consentimiento `marketing` (opt-in de cookies, oct-2026). Esta comprobación
 // es propia, aunque quien llame ya la haya hecho. Minimización: landingPage
-// conserva solo utm_* / gclid y referrer queda en el origin.
+// conserva solo utm_* / click IDs y referrer queda en el origin.
 
 const KEY = "relier:attribution";
 
@@ -36,7 +36,8 @@ function clear() {
 }
 
 /**
- * Guarda la entrada de la sesión si todavía no hay una. Idempotente. Sin
+ * Guarda la entrada de la sesión si todavía no hay una (o si la URL actual trae
+ * campaña). Idempotente. Sin
  * consentimiento `marketing` no escribe y borra lo que hubiera (consentimiento
  * retirado a mitad de sesión).
  */
@@ -46,8 +47,12 @@ export function captureAttribution() {
     clear();
     return;
   }
-  if (read()) return;
   const url = new URL(window.location.href);
+  const tagged = ATTRIBUTION_PARAMS.some(([param]) => url.searchParams.get(param));
+  // La primera entrada de la sesión queda guardada mientras se navega. Solo la
+  // reemplaza una visita que vuelve a entrar con UTM / click ID (otro anuncio
+  // en la misma sesión): última campaña gana, nunca una página interna.
+  if (read() && !tagged) return;
   const data: ContactAttribution = {
     landingPage: minimizePath(url.pathname + url.search),
   };

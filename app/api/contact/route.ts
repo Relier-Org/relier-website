@@ -7,6 +7,7 @@ import {
 } from "@/lib/email/contactTemplate";
 import { EmailError, sendEmail } from "@/lib/email/resend";
 import { hasMarketingConsent } from "@/lib/contact/serverConsent";
+import { classifySource } from "@/lib/contact/source";
 import type { ContactSegment } from "@/lib/contact/schema";
 
 // Destinatario por landing de For Business (lista oficial de departamentos del
@@ -117,9 +118,8 @@ export async function POST(req: Request) {
 
   // La atribución de campaña solo se conserva si la cookie de consentimiento
   // de esta request incluye `marketing` (no se confía en lo que mande el cliente).
-  const payload = normalizeContact(body, {
-    allowAttribution: hasMarketingConsent(req.headers.get("cookie")),
-  });
+  const allowAttribution = hasMarketingConsent(req.headers.get("cookie"));
+  const payload = normalizeContact(body, { allowAttribution });
 
   // Honeypot: answer 200 so the bot believes it succeeded and moves on.
   if (payload.referral) {
@@ -136,7 +136,15 @@ export async function POST(req: Request) {
   }
 
   // Registro del consentimiento: hora del servidor, no la del cliente.
-  const record = { consentAt: new Date().toISOString() };
+  // La fuente detectada se calcula acá, nunca se acepta del cliente.
+  const record = {
+    consentAt: new Date().toISOString(),
+    source: classifySource(payload.attribution, {
+      blockedReason: allowAttribution
+        ? undefined
+        : "visitor rejected marketing cookies, so campaign data is not kept",
+    }),
+  };
 
   try {
     const result = await sendEmail({

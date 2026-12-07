@@ -4,13 +4,23 @@
 // concierge team reads these to reply, not to admire them.
 
 import type { ContactPayload } from "@/lib/contact/schema";
+import { DECLARED_LABELS, type DetectedSource } from "@/lib/contact/source";
 import { LEGAL_LAST_UPDATED } from "@/lib/legal/entity";
 
 /** Datos que pone el servidor (no el cliente) al registrar el envío. */
 export type ContactRecord = {
   /** ISO 8601 del servidor al aceptar el envío. */
   consentAt: string;
+  /** Fuente detectada, calculada en el servidor (no editable por el visitante). */
+  source: DetectedSource;
 };
+
+/** Lo que la persona contestó en "How did you hear about us?" (aparte de la detectada). */
+function declaredLabel(payload: ContactPayload) {
+  return payload.declaredSource
+    ? DECLARED_LABELS[payload.declaredSource]
+    : "Not answered";
+}
 
 /**
  * Registro del consentimiento informado: qué versión de la Privacy Policy se
@@ -57,8 +67,14 @@ export function segmentLabel(payload: ContactPayload) {
 function campaign(payload: ContactPayload) {
   const a = payload.attribution;
   if (!a) return "—";
-  const utm = [a.utmSource, a.utmMedium, a.utmCampaign].filter(Boolean).join(" / ");
-  return [utm, a.gclid ? `gclid ${a.gclid}` : ""].filter(Boolean).join(" · ") || "Direct / organic";
+  const utm = [a.utmSource, a.utmMedium, a.utmCampaign, a.utmTerm, a.utmContent]
+    .filter(Boolean)
+    .join(" / ");
+  const ids = (["gclid", "gbraid", "wbraid", "fbclid", "msclkid"] as const)
+    .filter((k) => a[k])
+    .map((k) => `${k} ${a[k]}`);
+  // Sin etiquetas no es "directo" ni "orgánico": eso lo dice la fuente detectada.
+  return [utm, ...ids].filter(Boolean).join(" · ") || "—";
 }
 
 /** Sin saltos de línea ni tabs: el asunto es una cabecera de una sola línea. */
@@ -86,6 +102,10 @@ export function contactText(payload: ContactPayload, record: ContactRecord) {
   const lines = [
     "New enquiry from the relier.com contact form.",
     "",
+    `Lead source (detected): ${record.source.label}`,
+    `  Evidence: ${record.source.evidence}`,
+    `Lead source (declared): ${declaredLabel(payload)}`,
+    "",
     `Section: ${segmentLabel(payload)}`,
     `Name:    ${fullName(payload) || "—"}`,
     `Company: ${payload.company || "—"}`,
@@ -98,7 +118,7 @@ export function contactText(payload: ContactPayload, record: ContactRecord) {
     payload.message || "—",
     "",
     `Page:     ${payload.attribution?.page || "—"}`,
-    `Landing:  ${payload.attribution?.landingPage || "—"}`,
+    `Entry page: ${payload.attribution?.landingPage || "—"}`,
     `Campaign: ${campaign(payload)}`,
     `Referrer: ${payload.attribution?.referrer || "—"}`,
     "",
@@ -150,6 +170,9 @@ export function contactHtml(payload: ContactPayload, record: ContactRecord) {
           <tr>
             <td style="padding:32px 32px 8px;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+${row("Lead source (detected)", record.source.label)}
+${row("Detection evidence", record.source.evidence)}
+${row("Lead source (declared by visitor)", declaredLabel(payload))}
 ${row("Section", segmentLabel(payload))}
 ${row("Name", name)}
 ${payload.company ? row("Company", payload.company) : ""}

@@ -12,7 +12,9 @@ import Textarea from "@/components/ui/Textarea";
 import { MailIcon, PhoneIcon } from "@/components/icons/ContactIcons";
 import { WhatsAppIcon } from "@/components/icons/SocialIcons";
 import { DEPARTMENTS } from "@/lib/contact/departments";
+import SourceQuestion from "@/components/contact/SourceQuestion";
 import { ContactApiError, sendContactMessage } from "@/lib/contact/api";
+import type { DeclaredSource } from "@/lib/contact/source";
 import { currentAttribution } from "@/lib/contact/attribution";
 import { SUCCESS_CLASS, successId, trackLead } from "@/lib/analytics/conversion";
 import {
@@ -54,6 +56,7 @@ export default function ContactSplit() {
   const [sendError, setSendError] = useState<SendError | null>(null);
   // Honeypot: hidden from humans, irresistible to bots.
   const [referral, setReferral] = useState("");
+  const [declaredSource, setDeclaredSource] = useState<DeclaredSource>();
   const successRef = useRef<HTMLHeadingElement>(null);
 
   // El form se reemplaza por el estado de éxito: el foco va a su título para
@@ -92,10 +95,12 @@ export default function ContactSplit() {
         locale,
         referral,
         attribution: currentAttribution(),
+        declaredSource,
       });
       setStatus("sent");
       trackLead("contact", locale);
       setValues(INITIAL_CONTACT_VALUES);
+      setDeclaredSource(undefined);
     } catch (error) {
       setStatus("idle");
       if (error instanceof ContactApiError) {
@@ -256,6 +261,12 @@ export default function ContactSplit() {
                     placeholder={t("contact.form.placeholders.message")}
                   />
                 </Field>
+
+                <SourceQuestion
+                  idPrefix="contact"
+                  value={declaredSource}
+                  onChange={setDeclaredSource}
+                />
 
                 <div className={styles.consent}>
                   <div className={styles.consentRow}>

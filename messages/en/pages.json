@@ -77,6 +77,19 @@
         "title": "Thank you.",
         "body": "Your message is on its way to our team. We'll be in touch within the hour during business times.",
         "again": "Send another message"
+      },
+      "source": {
+        "label": "How did you hear about us?",
+        "optional": "(optional)",
+        "options": {
+          "google": "Google",
+          "instagram_facebook": "Instagram / Facebook",
+          "linkedin": "LinkedIn",
+          "referral": "Recommendation",
+          "event": "An event",
+          "returning": "I've ridden with Relier",
+          "other": "Other"
+        }
       }
     },
     "info": {
